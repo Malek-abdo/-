@@ -1,0 +1,6 @@
+flask
+requests
+pillow
+moviepy
+arabic-reshaper
+python-bidi

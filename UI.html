@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد ريلز القرآن الكريم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="icon">✨</span>
+                <h1>نور القرآن</h1>
+            </div>
+            <p>أنشئ فيديوهات قرآنية احترافية في ثوانٍ</p>
+        </header>
+
+        <main>
+            <!-- Generator Card -->
+            <section class="card generator-card">
+                <h2>إعدادات الفيديو</h2>
+
+                <form id="generatorForm">
+                    <div class="form-group">
+                        <label for="reciter">القارئ</label>
+                        <select id="reciter" required>
+                            <option value="" disabled selected>اختر القارئ...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="surah">السورة</label>
+                        <select id="surah" required>
+                            <option value="" disabled selected>اختر السورة...</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="startAyah">من آية</label>
+                            <input type="number" id="startAyah" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endAyah">إلى آية</label>
+                            <input type="number" id="endAyah" min="1" value="5" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fontType">نوع الخط</label>
+                        <select id="fontType">
+                            <option value="AA-ANIQ.otf" selected>AA-ANIQ (الأنيق)</option>
+                            <option value="decotype-thuluth-ii.ttf">DecoType Thuluth II</option>
+                            <option value="arial.ttf">Arial (افتراضي)</option>
+                            <option value="tahoma.ttf">Tahoma</option>
+                            <option value="tradbdo.ttf">Traditional Arabic</option>
+                            <option value="simpo.ttf">Simplified Arabic</option>
+                            <option value="Sakkal Majalla">Sakkal Majalla</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="background">خلفية الفيديو</label>
+                        <div class="select-wrapper">
+                            <select id="background" required>
+                                <option value="auto" selected>توليد تلقائي (Pexels Montage) ✨</option>
+                                <option value="desert">خلفية صحراوية هادئة 🏜️</option>
+                                <option value="nature">طبيعة خلابة 🍃</option>
+                                <option value="sea">أمواج البحر 🌊</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        <span class="btn-text">إنشاء الفيديو</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+
+                    <div id="progressContainer" style="display: none; margin-top: 1.5rem;">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                            <span id="progressStatus">جاري المعالجة...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="progressBar" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="statusMessage"></div>
+                </form>
+            </section>
+
+            <!-- Preview/Result Card -->
+            <section class="card result-card" id="resultCard" style="display: none;">
+                <div class="video-wrapper">
+                    <video id="outputVideo" controls></video>
+                </div>
+                <!-- Path info -->
+                <p class="file-path">تم الحفظ في: <span id="savedPath"></span></p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>جميع الحقوق محفوظة &copy; 2026</p>
+                <h3>تم التطوير بواسطة <span class="dev-label">malek_abdo</span></h3>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
